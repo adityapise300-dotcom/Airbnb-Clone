@@ -2,31 +2,30 @@
 <body>
     <div class="row">
         <div class="col-8 offset-2">
-             <form action="/listings" method="POST">
-                    <br>
-                    <h3>Fill the following data: </h3>
-                    <br>
-                    <form action="/listings" method="POST">
+            <br>
+            <h3>Fill the following data: </h3>
+            <br>
+            <form action="/listings" method="POST" novalidate class="needs-validation">
 
                 <div class="mb-3">
                     <label for="title" class="form-label">Title</label>
-                    <input class="form-control" type="text" name="listing[title]" placeholder="Enter title">
+                    <input class="form-control" type="text" name="listing[title]" placeholder="Enter title" required>
                 </div>
                 <div class="mb-3">
                     <label for="description" class="form-label">Description</label>
-                    <input class="form-control"  type="text" name="listing[description]" placeholder="Enter description">
+                    <input class="form-control"  type="text" name="listing[description]" placeholder="Enter description" required>
                 </div>
                 <div class="mb-3">
                     <label for="price" class="form-label">Price</label>
-                    <input class="form-control"  type="number" name="listing[price]" placeholder="Enter price">
+                    <input class="form-control"  type="number" name="listing[price]" placeholder="Enter price" required>
                 </div>
                 <div class="mb-3">
                     <label for="location" class="form-label">Location</label>
-                    <input class="form-control" type="text" name="listing[location]" placeholder="Enter location">
+                    <input class="form-control" type="text" name="listing[location]" placeholder="Enter location" required>
                 </div>
                 <div class="mb-3">
                     <label for="country" class="form-label">Country</label>
-                    <input class="form-control"type="text" name="listing[country]" placeholder="Enter country">
+                    <input class="form-control"type="text" name="listing[country]" placeholder="Enter country" required>
                 </div>
                 <button type="submit" class="btn btn-primary">Add</button>
                 <br><br>
