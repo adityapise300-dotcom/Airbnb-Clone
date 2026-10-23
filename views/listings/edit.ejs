@@ -3,29 +3,34 @@
 <body>
     <div class="row">
         <div class="col-8 offset-2">
-             <form method="POST" action="/listings/<%=listing._id%>?_method=PUT">
+             <form method="POST" action="/listings/<%=listing._id%>?_method=PUT" novalidate class="needs-validation">
                     <br>
                     <h3>Edit the Details: </h3>
                     <br>
                 <div class="mb-3">
                     <label for="title" class="form-label">Title</label>
-                    <input class="form-control" type="text" name="listing[title]" value="<%=listing.title%>">
+                    <input class="form-control" type="text" name="listing[title]" value="<%=listing.title%>" required>
+                    <div id="validationCustom01Feedback" class="invalid-feedback">Tilte is required</div>
                 </div>
                 <div class="mb-3">
                     <label for="description" class="form-label">Description</label>
-                    <input class="form-control"type="text" name="listing[description]" value="<%=listing.description%>">
+                    <input class="form-control"type="text" name="listing[description]" value="<%=listing.description%>" required>
+                    <div id="validationCustom01Feedback" class="invalid-feedback">Description is required</div>
                 </div>
                 <div class="mb-3">
                     <label for="price" class="form-label">Price</label>
-                    <input class="form-control" type="number" name="listing[price]" value="<%=listing.price%>">
+                    <input class="form-control" type="number" name="listing[price]" value="<%=listing.price%>" required>
+                    <div id="validationCustom01Feedback" class="invalid-feedback">Price is required</div>
                 </div>
                 <div class="mb-3">
                     <label for="location" class="form-label">Location</label>
-                    <input class="form-control" type="text" name="listing[location]" value="<%=listing.location%>">
+                    <input class="form-control" type="text" name="listing[location]" value="<%=listing.location%>" required>
+                    <div id="validationCustom01Feedback" class="invalid-feedback">Location is required</div>
                 </div>
                 <div class="mb-3">
                     <label for="country" class="form-label">Country</label>
-                    <input class="form-control" type="text" name="listing[country]" value="<%=listing.country%>">
+                    <input class="form-control" type="text" name="listing[country]" value="<%=listing.country%>" required>
+                    <div id="validationCustom01Feedback" class="invalid-feedback">Country name is required</div>
                 </div>
                 <button type="submit" class="btn btn-primary">Edit</button>
                 <br><br>

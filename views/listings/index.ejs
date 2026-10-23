@@ -9,7 +9,7 @@
         <div class="card-body">
             <a href="/listings/<%=listing._id%>"> <b><%= listing.title %></b></a>
             <br>
-            <a href="/listings/<%=listing._id%>"><b>₹<%= listing.price.toLocaleString("en-IN") %> /night</b></a>
+            <a href="/listings/<%=listing._id%>"><b>₹<%= listing.price != null ? listing.price.toLocaleString("en-IN") : "N/A" %> /night</b></a>
         </div>
         </div>
     <% }%>
