@@ -6,8 +6,10 @@ const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync");
 const ExpressError = require("./utils/ExpressError")
+const {listingschema} = require("./schema.js")
 
 const mongoose = require('mongoose');
+const { expression } = require("joi");
 
 main()
 .then(()=>{
@@ -59,10 +61,10 @@ app.get("/listings/new", (req,res)=>{
 
 app.post("/listings",wrapAsync(async (req,res)=>{
 
-    if(!req.body.listing){
-        throw new ExpressError(400, "Send valid data for listing");
+    let result = listingschema.validate(req.body);
+    if(result.error){
+        throw new ExpressError(404,result.error);
     }
-
     const newlisting = new Listing(req.body.listing);
     await newlisting.save();
     res.redirect("/listings");
@@ -98,5 +100,6 @@ app.use((req, res, next) => {
 
 app.use((err,req,res,next)=>{
     let{statusCode = 500, message = "Something went wrong!"} = err;
-    res.status(statusCode).send(message);
-})
+    res.render("error.ejs",{message})
+    // res.status(statusCode).send(message);
+});
