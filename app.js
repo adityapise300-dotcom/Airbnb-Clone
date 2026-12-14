@@ -49,7 +49,16 @@ app.get("/",(req,res)=>{
     res.send("Hi i am 8080");
 })
 
-app.get("/listings",wrapAsync(async (req,res)=>{
+const validateListing = (req,res,next)=>{
+    let {error} = listingschema.validate(req.body);
+    if(error){
+        throw new ExpressError(404,error);
+    }else{
+        next();
+    }
+};
+
+app.get("/listings",validateListing,wrapAsync(async (req,res)=>{
     const allListings = await Listing.find({});
     res.render("listings/index", { allListings });
 
@@ -59,7 +68,7 @@ app.get("/listings/new", (req,res)=>{
     res.render("listings/new");
 })
 
-app.post("/listings",wrapAsync(async (req,res)=>{
+app.post("/listings",validateListing,wrapAsync(async (req,res)=>{
 
     let result = listingschema.validate(req.body);
     if(result.error){
@@ -70,25 +79,25 @@ app.post("/listings",wrapAsync(async (req,res)=>{
     res.redirect("/listings");
 }))
 
-app.get("/listings/:id", wrapAsync(async (req,res)=>{
+app.get("/listings/:id",validateListing, wrapAsync(async (req,res)=>{
     let {id} = req.params;
     const listing = await Listing.findById(id);
     res.render("listings/show",{listing});
 }))
 
-app.get("/listings/:id/edit", wrapAsync(async(req,res)=>{
+app.get("/listings/:id/edit", validateListing,wrapAsync(async(req,res)=>{
      let {id} = req.params;
     const listing = await Listing.findById(id);
     res.render("listings/edit",{listing});
 }))
 
-app.put("/listings/:id",wrapAsync(async(req,res)=>{
+app.put("/listings/:id",validateListing,wrapAsync(async(req,res)=>{
      let {id} = req.params;
      await Listing.findByIdAndUpdate(id,{...req.body.listing});
      res.redirect(`/listings/${id}`);
 }))
 
-app.delete("/listings/:id",wrapAsync(async(req,res)=>{
+app.delete("/listings/:id",validateListing,wrapAsync(async(req,res)=>{
     let {id} = req.params;
      await Listing.findByIdAndDelete(id,{...req.body.listing});
      res.redirect("/listings");
